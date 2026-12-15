@@ -1,0 +1,120 @@
+{
+  "modelo": "simulado local",
+  "turnos": [
+    {
+      "thread_id": "a",
+      "usuario": "¿Cuántos pedidos y qué total tuvo el cliente 102?",
+      "eventos": [
+        {
+          "rol": "ai",
+          "nombre": null,
+          "contenido": "",
+          "llamadas": [
+            {
+              "name": "buscar_pedidos",
+              "args": {
+                "cliente_id": 102
+              },
+              "id": "consulta",
+              "type": "tool_call"
+            }
+          ]
+        },
+        {
+          "rol": "tool",
+          "nombre": "buscar_pedidos",
+          "contenido": "{\"cliente_id\": 102, \"pedidos\": [701, 702, 703]}",
+          "llamadas": []
+        },
+        {
+          "rol": "ai",
+          "nombre": null,
+          "contenido": "",
+          "llamadas": [
+            {
+              "name": "consultar_importes",
+              "args": {
+                "pedido_ids": [
+                  701,
+                  702,
+                  703
+                ]
+              },
+              "id": "suma",
+              "type": "tool_call"
+            }
+          ]
+        },
+        {
+          "rol": "tool",
+          "nombre": "consultar_importes",
+          "contenido": "{\"importes\": {\"701\": 5000, \"702\": 6000, \"703\": 3500}, \"total\": 14500}",
+          "llamadas": []
+        },
+        {
+          "rol": "ai",
+          "nombre": null,
+          "contenido": "Tuvo 3 pedidos por un total de $14.500.",
+          "llamadas": []
+        }
+      ]
+    },
+    {
+      "thread_id": "a",
+      "usuario": "¿Y el último?",
+      "eventos": [
+        {
+          "rol": "ai",
+          "nombre": null,
+          "contenido": "El último fue el 703 por $3.500.",
+          "llamadas": []
+        }
+      ]
+    },
+    {
+      "thread_id": "b",
+      "usuario": "¿Y el último?",
+      "eventos": [
+        {
+          "rol": "ai",
+          "nombre": null,
+          "contenido": "¿De qué cliente?",
+          "llamadas": []
+        }
+      ]
+    },
+    {
+      "thread_id": "b",
+      "usuario": "¿Cuántos pedidos tuvo el cliente 999?",
+      "eventos": [
+        {
+          "rol": "ai",
+          "nombre": null,
+          "contenido": "",
+          "llamadas": [
+            {
+              "name": "buscar_pedidos",
+              "args": {
+                "cliente_id": 999
+              },
+              "id": "consulta",
+              "type": "tool_call"
+            }
+          ]
+        },
+        {
+          "rol": "tool",
+          "nombre": "buscar_pedidos",
+          "contenido": "{\"error\": \"Cliente desconocido. Confirmá el ID con el usuario.\"}",
+          "llamadas": []
+        },
+        {
+          "rol": "ai",
+          "nombre": null,
+          "contenido": "¿Podés confirmar el ID del cliente?",
+          "llamadas": []
+        }
+      ]
+    }
+  ]
+}

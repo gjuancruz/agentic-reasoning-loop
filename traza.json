@@ -1,0 +1,95 @@
+[
+  {
+    "thread_id": "demo-102",
+    "usuario": "¿Cuántos pedidos tuvo el cliente 102 y cuál fue el total?",
+    "eventos": [
+      {
+        "rol": "ai",
+        "nombre": null,
+        "contenido": "",
+        "llamadas": [
+          {
+            "name": "buscar_pedidos",
+            "args": {
+              "cliente_id": 102
+            },
+            "id": "call_IjRKJHhRJn6ak7DWlTzrlTXD",
+            "type": "tool_call"
+          }
+        ]
+      },
+      {
+        "rol": "tool",
+        "nombre": "buscar_pedidos",
+        "contenido": "{\"cliente_id\": 102, \"pedidos\": [701, 702, 703]}",
+        "llamadas": []
+      },
+      {
+        "rol": "ai",
+        "nombre": null,
+        "contenido": "",
+        "llamadas": [
+          {
+            "name": "consultar_importes",
+            "args": {
+              "pedido_ids": [
+                701,
+                702,
+                703
+              ]
+            },
+            "id": "call_CgefzvKbK5ZZIgjAnexUzWqx",
+            "type": "tool_call"
+          }
+        ]
+      },
+      {
+        "rol": "tool",
+        "nombre": "consultar_importes",
+        "contenido": "{\"importes\": {\"701\": 5000, \"702\": 6000, \"703\": 3500}, \"total\": 14500}",
+        "llamadas": []
+      },
+      {
+        "rol": "ai",
+        "nombre": null,
+        "contenido": "El cliente 102 tuvo 3 pedidos y el total de esos pedidos fue de 14.500 pesos.",
+        "llamadas": []
+      }
+    ]
+  },
+  {
+    "thread_id": "demo-102",
+    "usuario": "¿Y el último?",
+    "eventos": [
+      {
+        "rol": "ai",
+        "nombre": null,
+        "contenido": "",
+        "llamadas": [
+          {
+            "name": "consultar_importes",
+            "args": {
+              "pedido_ids": [
+                703
+              ]
+            },
+            "id": "call_m6PmLs4CdQhHiifSgnrykKNI",
+            "type": "tool_call"
+          }
+        ]
+      },
+      {
+        "rol": "tool",
+        "nombre": "consultar_importes",
+        "contenido": "{\"importes\": {\"703\": 3500}, \"total\": 3500}",
+        "llamadas": []
+      },
+      {
+        "rol": "ai",
+        "nombre": null,
+        "contenido": "El último pedido del cliente 102 fue el ID 703 y su monto fue de 3.500 pesos.",
+        "llamadas": []
+      }
+    ]
+  }
+]
